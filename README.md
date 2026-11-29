@@ -1,18 +1,101 @@
 # SuperDoc Word Add-in
 
-A desktop Microsoft Word task pane with agent chat. Each message exports the
-current DOCX, sends it to a local backend agent, edits it through the SuperDoc
-SDK, and applies changed body fragments to the open Word document with Office.js.
+Build agentic editing into Word, then bring the same document tools into your
+application. This reference starts with a Word add-in and a scripted tracked
+replacement. Your model, prompts, application context and review policy stay
+in your application. SuperDoc supplies DOCX operations and agent tools.
 
-Based on SuperDoc's [Embedded Agent Word Add-in](https://github.com/superdoc/docx-embedded-agents/tree/5bb32d96b500e5a01b9c570adac95a00b7f56025/agent-word-addin).
-The manifest and compressed-file export started from that example. The chat
+Move supported document operations into SuperDoc. The reference Word connector
+captures the document and applies supported changes to the open file. Your
+backend document logic can also serve an in-app editor. Office.js remains the
+Word host interface. This is a saved-checkpoint workflow, not an import-swap
+compatibility layer or live coauthoring.
+
+Self-host the SDK and Document API in your backend. They find passages, prepare
+tracked edits, inspect results and save DOCX output there. Your application
+owns file storage, permissions and review. This reference uses temporary local
+memory; optional model calls are a separate data flow. See [where work runs and
+data lives](docs/SHARED-WORKFLOW.md#where-the-document-work-runs-and-where-data-lives).
+
+## Run a tracked edit in Word
+
+Use Node 22+ and the pnpm version pinned in `package.json`. Start with a blank,
+disposable document in supported Windows desktop Word. No model key is needed.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm certs
+pnpm dev
+```
+
+1. Trust the local development certificate through the normal installer, then
+   [sideload `manifest.xml`](AGENTS.md#sideload-in-word-on-windows). Its entry
+   point is `https://localhost:3000/reference.html?surface=word` on the same PC.
+2. Open the SuperDoc pane and choose **Start synthetic agreement**. Copy the
+   checkpoint code before switching documents.
+3. Choose **Download DOCX**, open that file in Word, then open the
+   SuperDoc pane there. Paste the copied code and choose **Load checkpoint**.
+4. Choose **Prepare proposal** in scripted mode. The payment clause starts at
+   60 days; the server's synthetic policy proposes 30 days. No model is called
+   and preparing the proposal leaves Word unchanged.
+5. Review the proposal. Choose **Approve tracked proposal** once to apply it as
+   tracked edits. Declining leaves the document unchanged. Applying a proposal
+   does not accept its tracked revisions.
+6. Inspect the pending replacement in Word's Review tools and save the DOCX.
+   Accept or reject revisions only as a separate review decision.
+7. Choose **Save shared checkpoint** and copy its new code. To continue in your
+   app, open `https://localhost:3000/reference.html`, load that code and inspect
+   the saved state in the browser editor. This is an explicit handoff.
+
+A stale code refuses. An interrupted or uncertain Word write holds for inspection,
+never automatic replay. Follow [setup and recovery](docs/SHARED-WORKFLOW.md) if
+the pane, certificate or checkpoint is not ready. The local backend is an
+in-memory evaluation service, not production hosting.
+
+## Port your existing add-in, then extend into your app
+
+Keep your task pane, ribbon, identity, model and approval UX. Start with
+[one supported document workflow](docs/MIGRATE-AN-ADDIN.md), then use the
+[production adoption checklist](docs/PRODUCTION-ADOPTION.md). Reuse backend
+operations and agent tools when adding an embedded editor; each editing surface
+retains its own integration and review controls.
+
+The default synthetic review needs **no model key**. Optional OpenAI mode uses
+your server-side key and the `full` tool preset with tracked-edit enforcement.
+Your application owns model calls, authorization, persistence and review policy.
+The browser input enables spellcheck and touch autocorrect; native dictionary
+suggestions and physical keyboard behavior require separate device checks.
+
+- [Shared workflow, setup and recovery](docs/SHARED-WORKFLOW.md)
+- [Eight Office.js and SDK task recipes](docs/OFFICEJS-TASK-MAP.md)
+- [Searchable local task map](https://localhost:3000/task-map.html): look up an Office.js member, compare semantics and copy paired code. All eight tasks also render without JavaScript; opening the map does not start the editor.
+- [Machine-readable task map](recipes/tasks.json)
+- [24 saved Word roundtrips and their proof boundaries](docs/PRODUCTION-ADOPTION.md#verification-matrix)
+- [Native Word shared workflow and eight-recipe results](docs/NATIVE-WORD-QUALIFICATION.md)
+- [Maintained Node.js SDK guide](https://docs.superdoc.dev/agents/automation/node-sdk/)
+
+Pinned dependencies: `@superdoc/sdk` 2.33.0 and browser editor `superdoc` 2.36.0.
+SDK checks and browser tests are separate from native Word verification. See
+the proof boundaries in the workflow guide before reusing this reference.
+
+Run `pnpm demo:tasks --out .tmp/task-map-output` after installation for a
+deterministic, no-key SDK walkthrough. A new output directory receives synthetic
+input, tracked and final DOCX files, plus `verification.json` with file hashes
+and eight task outcomes. The original input is preserved and an existing output
+directory refuses. This runs no Word host, browser or model and installs no
+certificate. The map's per-task notes explain host requirements, direct versus
+tracked operations, expected results, limitations and failure recovery.
+
+Based on SuperDoc's internal Embedded Agent Word Add-in example.
+The manifest and compressed-file export started from that example; the
+[current Word adapter source](src/taskpane/office) is included here. The chat
 bridge uses tracked Word ranges and OOXML fragment patches. Whole-document
 replacement is exposed separately for explicit callers and is never a fallback. Chat
 and the SDK backend replace the example's embedded-registrar discovery and
 automatic document polling.
-The correctly sized icons are reused from the
-[Agent Revision Markup add-in](https://github.com/superdoc/agent-revision-markup/tree/0f7488334180a8c46dbc3eaf97d713acf2d46893/apps/word-addin)
-and its demo favicon.
+The correctly sized icons are reused from SuperDoc's internal Agent Revision
+Markup add-in and its demo favicon. The [icons are included here](assets).
+These internal origins are attribution, not public setup dependencies.
 
 ## Installation and reuse
 
@@ -23,12 +106,16 @@ dependencies to copy, how to connect your agent and API, and how to choose
 fragment updates or explicit full-document replacement.
 
 Clone this repository, then follow [AGENTS.md](AGENTS.md#install-and-run-the-add-in)
-to install dependencies, configure the backend key, and sideload the manifest:
+to install dependencies and sideload the manifest. A backend key is needed only
+for optional model mode:
 
 ```sh
-git clone https://github.com/mattConnHarbour/superdoc-word-addin.git
+git clone --branch codex/word-web-shared-workflow-20261128 https://github.com/jelkes1/superdoc-word-addin.git
 cd superdoc-word-addin
 ```
+
+This evaluation branch extends the original repository linked above. Its pull
+request and verification status are separate from an upstream release.
 
 ## Document flow and change tracking
 
@@ -107,7 +194,9 @@ the expected block count.
 
 ## Scope and limits
 
-- Desktop Word with WordApi 1.5 and CompressedFile 1.1. Word on the web cannot
+- Desktop Word with WordApi 1.5 and CompressedFile 1.1 for the shared adapter.
+  Review-context and revision-decision recipes require WordApi 1.6 and check it
+  before calling; other recipes keep their per-task requirements. Word on the web cannot
   provide this DOCX snapshot through the same compressed-file API.
 - Default write mode is always fragment patches. There is no automatic whole
   document or whole-body replacement path. A user request that changes every

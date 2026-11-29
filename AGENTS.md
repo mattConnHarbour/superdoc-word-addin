@@ -5,17 +5,77 @@ its code into another application. [README.md](README.md) explains the document
 flow, snapshot timing, supported features, and limits. Paths below are relative
 to this repository root.
 
+## Shared reference maintenance
+
+The default manifest opens the Word/browser checkpoint reference documented in
+`docs/SHARED-WORKFLOW.md`. Its scripted synthetic review needs no model key.
+An OpenAI key is optional and must remain server-side. Keep the application
+policy outside the DOCX and use the same `full` preset plus enforced tracked
+mode for tool selection, prompt and dispatch. Proposal approval and accepting
+or rejecting tracked revisions are separate actions.
+
+Preserve the narrow build policy in `pnpm-workspace.yaml`: the lockfile-pinned
+esbuild installers are needed on a clean machine. Do not replace it with an
+allow-all policy or weaken strict dependency-build checks. Qualify a clean
+install with the package-manager version pinned in `package.json`.
+
+Preserve document identity, revision guards, apply reservations and idempotent
+completion. An unknown Word write must hold, not retry automatically. Do not
+turn a failed tool receipt or incomplete batch into a published proposal.
+Keep shared-workflow error references correlated with bounded backend action/code
+events. Never log raw exceptions, document text, prompts, paths or credentials.
+An error reference is for diagnosis, not permission to replay an uncertain write.
+Keep the bounded SDK startup allowance in `src/sdk-runtime.ts` separate from
+document-operation timeouts. Preserve the backend's 30-second request timeout.
+The cold-start regression delays real host output, then verifies real SDK edits
+and saved results; it must not fabricate protocol responses or relax edit checks.
+Resolve native revision sidecars through native revision ownership; comments,
+bookmarks, unsupported stories and unresolved IDs must still refuse.
+
+Maintain the eight tasks in `recipes/tasks.json` and both recipe source files.
+Keep the add-in-first migration and production-adoption guides connected.
+Every Office recipe must check its own declared API set before document access.
+Preserve the 40-input synthetic corpus and distinguish schema validity, SDK
+execution, native Word and adapter qualification in all reports.
+Keep the 24-file saved Word proof, its sanitized receipts and hash custody test
+with the corpus. Preserve the SDK regression against those Word-normalized
+outputs. A green SDK rerun reads retained outputs; it does not mean Microsoft
+Word ran again or that the live task pane and all bridge operations are qualified.
+Keep the separate dated native Word evaluation and its sanitized source/output
+hashes connected. Its eight native recipe passes do not establish all-task
+fragment bridging, native Mac support, performance or production scale.
+Regenerate `docs/OFFICEJS-TASK-MAP.md` with `pnpm task-map`. Preserve separate SDK,
+browser, native Word and adapter-support evidence. Do not call a snapshot
+handoff live coauthoring. New or changed browser code must pass production-built
+Chromium and WebKit checks, retain tracked DOCX output, and keep telemetry off.
+Keep browser writing assistance enabled on the document input: spellcheck on,
+with autocorrect and sentence capitalization on touch devices. Assert the SDK's
+actual editable input attributes in desktop and touch browser checks. These
+checks do not establish native dictionary or physical keyboard behavior.
+
+The map's HTML, Markdown and JSON must come from the same validated task
+manifest and real paired functions. Keep the no-JavaScript map readable, never
+load the editor/model from it, and preserve keyboard filtering/copy fallback.
+Preserve the task map and paired sources' LF checkout attributes; keep the generated-source equality assertion intact on Windows.
+Maintain per-task semantic differences, prerequisites, observable outcomes and
+recovery notes. A member index is scoped to these eight tasks, not the full
+Office.js API or a compatibility percentage. Run `pnpm demo:tasks --out` with a
+new directory and retain its actual synthetic outputs/receipt when changing the
+recipes. Preserve the input and refuse output-directory overwrites.
+
 ## Install and run the add-in
 
 Use Node 22+, the pnpm version pinned in `package.json`, and desktop Word supporting WordApi 1.5 and CompressedFile
-1.1. This export adapter does not work in Word on the web. From the repository root:
+1.1 for the shared adapter. The review-context and revision-decision recipes
+require WordApi 1.6; every recipe checks its declared requirement before queuing
+its work. This export adapter does not work in Word on the web. From the repository root:
 
 ```sh
 pnpm install --frozen-lockfile
 [ -f .env ] || cp .env.example .env
 ```
 
-Set `OPENAI_API_KEY` in the local `.env`; preserve an existing key. Never put it
+For optional model mode, set `OPENAI_API_KEY` in the local `.env`; preserve an existing key. Never put it
 in the manifest, browser bundle, source control, or diagnostic output. Then run:
 
 ```sh
@@ -82,7 +142,7 @@ package that can be installed independently from this example.
 | Word fragment adapter | `src/taskpane/operations.ts`, `src/taskpane/operations/`, and `src/taskpane/office/` |
 | Backend journal adapter | `src/server/operations.ts`, `src/server/operations/`, `src/server/changes/`, and `src/server/fragments/` |
 | Request lifecycle and conflict UI behavior | `src/taskpane/roundtrip.ts`; adapt its transport and status callbacks to the host app |
-| Existing OpenAI + SDK agent, if wanted | `src/server/agent.ts` and `src/server/agent-loop.ts`; otherwise keep the host app's agent |
+| Existing OpenAI + SDK agent, if wanted | `src/server/agent.ts`, `src/server/agent-loop.ts`, and `src/sdk-runtime.ts`; otherwise keep the host app's agent |
 | Standalone Word add-in shell, if needed | `manifest.xml`, `assets/`, `src/taskpane/taskpane.html`, and the host's task-pane UI/build wiring |
 
 Copy the shared foundation with either adapter. Copying an operations barrel
@@ -184,6 +244,8 @@ From this package run `pnpm typecheck`, `pnpm build`, `pnpm test`,
 `pnpm test:native`, and `pnpm validate` as appropriate. Carry the adapter tests
 into the host's test runner; `test/agent.native.ts` demonstrates a real SDK run
 with deterministic model replies. No test provider key is required.
+Keep the Windows SDK CI lane alongside the Linux and browser checks. It runs the
+real SDK/backend tests; it does not establish Word task-pane or Office.js execution.
 In desktop Word, test text edits, table insertion/formatting, deletion, and
 save/reopen. On separate requests, edit an unrelated paragraph and a targeted
 paragraph while the agent runs: preserve the former and reject the latter.

@@ -2,6 +2,7 @@ import type { SuperDocDocument } from "@superdoc/sdk";
 import { blockKind, blocks, fingerprint, mainDocument, serialize, unpack } from "../../ooxml.js";
 import { assertSupportedMarkup, listBodyBlocks, paragraphIds } from "./blocks.js";
 import type { ChangeSource } from "./types.js";
+import { revisionOwners } from "./revisions.js";
 
 export async function readChangeSource(document: SuperDocDocument, source: Uint8Array): Promise<ChangeSource> {
   const journal = await document.changes.snapshot();
@@ -20,6 +21,6 @@ export async function readChangeSource(document: SuperDocDocument, source: Uint8
   }
   return {
     sessionId: document.sessionId, journal, coverage: await document.diff.capture(), blocks: nativeBlocks,
-    fingerprints: await Promise.all(wordBlocks.map(fingerprint)), protectedBlocks, owners,
+    fingerprints: await Promise.all(wordBlocks.map(fingerprint)), protectedBlocks, owners, revisions: await revisionOwners(document),
   };
 }

@@ -12,3 +12,6 @@ coverage/
 *.pdf
 *.key
 *.pem
+
+# Reviewed, synthetic migration fixtures only. Keep private documents ignored.
+!test/fixtures/migration-corpus/*.docx

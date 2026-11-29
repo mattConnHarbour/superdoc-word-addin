@@ -24,3 +24,22 @@ jobs:
       - run: pnpm build
       - run: pnpm test
       - run: pnpm test:native
+      - run: pnpm exec playwright install --with-deps chromium webkit
+      - run: pnpm test:browser
+
+  windows-sdk:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.28.12
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm build
+      - run: pnpm test
+      - run: pnpm test:native

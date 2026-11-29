@@ -1,4 +1,5 @@
 import type { SuperDocDocument } from "@superdoc/sdk";
+import type { RevisionOwners } from "./revisions.js";
 
 export type ChangeSnapshot = Awaited<ReturnType<SuperDocDocument["changes"]["snapshot"]>>;
 export type ChangePage = Awaited<ReturnType<SuperDocDocument["changes"]["list"]>>;
@@ -16,6 +17,7 @@ export interface ChangeSource {
   fingerprints: string[];
   protectedBlocks: Set<string>;
   owners: Map<string, string>;
+  revisions: RevisionOwners;
 }
 export interface ChangeSpan {
   start: number;

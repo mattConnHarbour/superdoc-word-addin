@@ -3,10 +3,11 @@ import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { ADDIN_ORIGIN, MAX_BASE64_LENGTH, RUN_TIMEOUT_MS, runRequestSchema, type RunRequest, type RunResponse } from "../contract.js";
+import { workflowRouter } from "./workflow.js";
 
 type Runner = (request: RunRequest, signal: AbortSignal) => Promise<RunResponse>;
 
-export function createApp(run: Runner | undefined) {
+export function createApp(run: Runner | undefined, sharedModel?: Runner) {
   const app = new Hono();
   let activeRuns = 0;
   app.use("*", async (c, next) => {
@@ -16,7 +17,13 @@ export function createApp(run: Runner | undefined) {
     c.header("Referrer-Policy", "no-referrer");
     await next();
   });
-  app.get("/api/health", (c) => c.json({ ready: Boolean(run) }));
+  app.get("/api/health", (c) => c.json({ ready: Boolean(run), scriptedReady: true, modelReady: Boolean(sharedModel) }));
+  app.use("/api/workflow/propose", async (c, next) => {
+    if (activeRuns >= 2) return c.json({ error: "The agent is busy. Try again shortly." }, 429);
+    activeRuns += 1;
+    try { await next(); } finally { activeRuns -= 1; }
+  });
+  app.route("/api/workflow", workflowRouter(sharedModel));
   app.use("/api/run", bodyLimit({ maxSize: MAX_BASE64_LENGTH + 200_000, onError: (c) => c.json({ error: "Document or conversation is too large." }, 413) }));
   app.post("/api/run", async (c) => {
     if (c.req.header("origin") !== ADDIN_ORIGIN || !c.req.header("content-type")?.startsWith("application/json")) {
@@ -40,7 +47,8 @@ export function createApp(run: Runner | undefined) {
       activeRuns -= 1;
     }
   });
-  app.get("/", (c) => c.redirect("/taskpane.html"));
+  app.get("/", (c) => c.redirect("/reference.html"));
+  app.get("/taskpane.html", (c) => c.redirect("/reference.html?surface=word"));
   app.use("*", serveStatic({ root: "./dist/ui" }));
   return app;
 }

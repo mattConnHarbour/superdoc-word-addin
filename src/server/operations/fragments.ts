@@ -8,6 +8,7 @@ import { planJournalPatches } from "../changes/plan.js";
 import { serializeJournalPatches } from "../changes/serialize.js";
 import { readChangeSource } from "../changes/source.js";
 import type { ChangeSource } from "../changes/types.js";
+import { revisionOwners } from "../changes/revisions.js";
 
 export async function captureChangeSource(document: SuperDocDocument, source: Uint8Array): Promise<ChangeSource> {
   return readChangeSource(document, source);
@@ -20,7 +21,7 @@ export async function createFragmentUpdate(document: SuperDocDocument, source: C
     const events = await readJournal(document.changes, source.journal, end);
     if (!await assertChangeCoverage(document, source, events.length)) return { patches: [] };
     const after = await listBodyBlocks(document);
-    const dirty = await resolveChangedBlocks(document, source, after, changedIds(events));
+    const dirty = await resolveChangedBlocks(document, source, after, changedIds(events, source.revisions, await revisionOwners(document)));
     const spans = planJournalPatches(source.blocks, after, dirty);
     if (!spans.length) throw new Error("The SDK changes could not be mapped to supported Word fragments.");
     const patches = await serializeJournalPatches(document, source, after, spans);

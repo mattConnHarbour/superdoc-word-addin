@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "sdkVersion": "2.33.0",
+  "browserVersion": "2.36.0",
+  "compatibilityLayer": false,
+  "tasks": [
+    {
+      "id": "find-passage",
+      "function": "findPassage",
+      "goal": "Find one passage in the current document",
+      "officeRequirement": "WordApi 1.1",
+      "adapter": "Read-only; Word proxy and SDK targets are different",
+      "agent": "superdoc_inspect or superdoc_api_call doc.query.match",
+      "officeMembers": [
+        "Body.search",
+        "RangeCollection.load",
+        "RequestContext.sync"
+      ],
+      "sdkMembers": [
+        "doc.query.match"
+      ],
+      "difference": "Word returns a session-bound Range proxy after load/sync. The SDK returns a target for the current document revision. Neither is a portable cross-surface address. These examples use case-sensitive literal substring matching; search flags are not copied implicitly between APIs.",
+      "preconditions": "Use the current document and require one unambiguous text match. Re-resolve after edits; do not pass Word paragraph indices to the SDK.",
+      "success": "One current target is returned without changing the document.",
+      "recovery": "Zero or multiple matches: ask the application or reviewer to disambiguate. Do not choose the first result silently.",
+      "checks": [
+        "Single-match resolution",
+        "Missing and ambiguous matches refuse without changing text"
+      ],
+      "officeDocs": "https://learn.microsoft.com/javascript/api/word/word.body#word-word-body-search-member(1)",
+      "policy": "read"
+    },
+    {
+      "id": "tracked-replacement",
+      "function": "replaceTracked",
+      "goal": "Propose a replacement as tracked edits",
+      "officeRequirement": "WordApi 1.4",
+      "adapter": "Body paragraphs and tables with resolved revision ownership; protected fragments refuse",
+      "agent": "superdoc_perform_action or superdoc_api_call, enforced tracked",
+      "officeMembers": [
+        "Document.changeTrackingMode",
+        "Range.insertText"
+      ],
+      "sdkMembers": [
+        "doc.query.match",
+        "doc.replace"
+      ],
+      "difference": "Word changes tracking mode around a host write. The SDK requests changeMode: tracked on the operation and returns a receipt. Applying a proposal does not accept its revisions.",
+      "preconditions": "Resolve a unique current target. Keep the application's tracked-only agent policy and recheck the source before applying a reviewed proposal.",
+      "success": "The proposed replacement has native insertion/deletion markup in the saved DOCX.",
+      "recovery": "A failed receipt is not success. After a partial or uncertain Word write, inspect the current file; never replay the replacement unchanged or disable tracking as a fallback.",
+      "checks": [
+        "Saved insertion and deletion markup",
+        "Tracked-only policy refusal",
+        "Decline preserves the source"
+      ],
+      "officeDocs": "https://learn.microsoft.com/javascript/api/word/word.document#word-word-document-changetrackingmode-member",
+      "policy": "tracked"
+    },
+    {
+      "id": "numbered-clause",
+      "function": "insertNumberedClause",
+      "goal": "Insert a clause with real numbering",
+      "officeRequirement": "WordApi 1.3",
+      "adapter": "Numbering changes may require unsupported package-wide definitions; do not assume fragment support",
+      "agent": "superdoc_api_call doc.insert; inspect conversion diagnostics",
+      "officeMembers": [
+        "Body.insertParagraph",
+        "Paragraph.startNewList",
+        "List.setLevelNumbering"
+      ],
+      "sdkMembers": [
+        "doc.insert"
+      ],
+      "difference": "The Word recipe creates a new numbered list. The SDK recipe converts a one-item Markdown list. Neither recipe continues an existing legal numbering scheme or guarantees identical list definitions.",
+      "preconditions": "Use a new list for this recipe. Inspect conversion diagnostics and numbering definitions before relying on a document-specific clause hierarchy.",
+      "success": "The saved DOCX contains real numbering properties, rather than a typed number prefix.",
+      "recovery": "If the change needs package-wide numbering definitions that the fragment adapter cannot carry, stop and use the separately reviewed output. Do not replace the entire Word document automatically.",
+      "checks": [
+        "Numbering markup in saved DOCX",
+        "Saved output reopens"
+      ],
+      "officeDocs": "https://learn.microsoft.com/javascript/api/word/word.paragraph#word-word-paragraph-startnewlist-member(1)",
+      "policy": "tracked"
+    },
+    {
+      "id": "review-context",
+      "function": "readReviewContext",
+      "goal": "Read comments and tracked revisions for the customer's model",
+      "officeRequirement": "WordApi 1.6",
+      "adapter": "Read-only context is separate from comment mutation, which this adapter refuses",
+      "agent": "superdoc_api_call doc.comments.list and doc.trackChanges.list",
+      "officeMembers": [
+        "Body.getComments",
+        "Body.getTrackedChanges"
+      ],
+      "sdkMembers": [
+        "doc.comments.list",
+        "doc.trackChanges.list"
+      ],
+      "difference": "The Word recipe reads the body story's host collections. The SDK recipe pages document review collections. Their scope, IDs, ordering and text projections are not assumed equal.",
+      "preconditions": "Give review context to your own model under your application's privacy and token limits. Keep comment and revision IDs attached to their source surface.",
+      "success": "The SDK recipe returns complete review context within its 1,000-item budget, or refuses incomplete context.",
+      "recovery": "Refuse empty intermediate pages and over-budget collections. Ask for narrower context instead of presenting a truncated list as complete.",
+      "checks": [
+        "Comments and revisions read",
+        "Comment survives save/reopen",
+        "Pagination and budget negative controls"
+      ],
+      "officeDocs": "https://learn.microsoft.com/javascript/api/word/word.body#word-word-body-getcomments-member(1)",
+      "policy": "read"
+    },
+    {
+      "id": "table-cell",
+      "function": "changeTableCell",
+      "goal": "Update one table cell",
+      "officeRequirement": "WordApi 1.3",
+      "adapter": "The containing body table is the fragment unit, not a cell-level Word patch",
+      "agent": "Only expose direct-only actions through separately authorized application policy",
+      "officeMembers": [
+        "TableCollection.getFirst",
+        "Table.getCell",
+        "Body.insertText"
+      ],
+      "sdkMembers": [
+        "doc.tables.setCellText"
+      ],
+      "difference": "The Word example uses the first table; the SDK requires an application-selected table node ID. The SDK call is a direct operation, not a tracked text replacement. The bridge applies a containing-table fragment, not a cell-level Word patch.",
+      "preconditions": "Select the intended table and validate zero-based row/column coordinates. Use a separate authorized action for direct edits; this reference's tracked-only agent cannot silently perform them.",
+      "success": "The intended cell value survives export and reopen.",
+      "recovery": "Missing table or invalid coordinates: resolve the table again and reconsider the action. Preserve the original file and inspect an uncertain native write before doing anything else.",
+      "checks": [
+        "Cell value survives save/reopen",
+        "Invalid cell coordinates refuse"
+      ],
+      "officeDocs": "https://learn.microsoft.com/javascript/api/word/word.table#word-word-table-getcell-member(1)",
+      "policy": "application-only"
+    },
+    {
+      "id": "named-control",
+      "function": "fillNamedControl",
+      "goal": "Fill one content control by its tag",
+      "officeRequirement": "WordApi 1.1",
+      "adapter": "Not qualified for content-control fragments; native Office.js remains available in Word",
+      "agent": "Only expose direct-only actions through separately authorized application policy",
+      "officeMembers": [
+        "ContentControlCollection.getByTag",
+        "ContentControl.insertText"
+      ],
+      "sdkMembers": [
+        "doc.contentControls.list",
+        "doc.contentControls.text.setValue"
+      ],
+      "difference": "A content-control tag is not necessarily unique. These recipes require one match and operate on a plain-text control; they do not map every subtype, XML binding or repeating section.",
+      "preconditions": "Require one current tag match and a supported text control. This direct SDK action needs separate application authorization. Content-control fragments are not qualified by this reference.",
+      "success": "The one selected control contains the intended value after export/reopen.",
+      "recovery": "Missing or duplicate tag: stop before mutation and ask the application to identify the control. Stay in native Office.js for Word features outside the bridge's qualified subset.",
+      "checks": [
+        "Plain-text control value survives save/reopen",
+        "Missing and duplicate tags refuse"
+      ],
+      "officeDocs": "https://learn.microsoft.com/javascript/api/word/word.contentcontrolcollection#word-word-contentcontrolcollection-getbytag-member(1)",
+      "policy": "application-only"
+    },
+    {
+      "id": "decide-revision",
+      "function": "decideRevision",
+      "goal": "Accept or reject a specific revision after human review",
+      "officeRequirement": "WordApi 1.6",
+      "adapter": "Separate human action, never proposal approval; SDK IDs and Word proxies are not interchangeable",
+      "agent": "Refused by this reference's tracked-only agent policy",
+      "officeMembers": [
+        "TrackedChange.accept",
+        "TrackedChange.reject"
+      ],
+      "sdkMembers": [
+        "doc.trackChanges.decide"
+      ],
+      "difference": "Word uses a current TrackedChange proxy. The SDK uses its own revision ID. A human approving a proposed edit is a different decision from accepting that edit's tracked revisions.",
+      "preconditions": "Show the current revision to the reviewer, record the decision through the application, and revalidate its source. Keep this action outside the reference's tracked-only agent tools.",
+      "success": "Only the selected revision is decided; other pending revisions remain for review.",
+      "recovery": "Missing or stale revision: refresh the review list and obtain the intended decision. Do not switch to accept-all or infer approval from a model response.",
+      "checks": [
+        "Selected revision removed",
+        "Other revisions retained",
+        "Missing revision refuses"
+      ],
+      "officeDocs": "https://learn.microsoft.com/javascript/api/word/word.trackedchange",
+      "policy": "application-only"
+    },
+    {
+      "id": "save-handoff",
+      "function": "saveForHandoff",
+      "goal": "Save a DOCX and continue at a guarded checkpoint",
+      "officeRequirement": "WordApi 1.1 plus CompressedFile 1.1 for desktop export",
+      "adapter": "Manual snapshot handoff with document identity and revision guard, not live coauthoring",
+      "agent": "Application owns persistence and file paths; not model-selected",
+      "officeMembers": [
+        "Document.save",
+        "Office.context.document.getFileAsync"
+      ],
+      "sdkMembers": [
+        "doc.save"
+      ],
+      "difference": "Word save does not return DOCX bytes. Desktop compressed-file export needs its own host capability and file-handle cleanup. SDK save writes a caller-selected path. Neither operation itself performs cross-surface synchronization.",
+      "preconditions": "The application chooses paths, persistence and identity. Export Word's compressed file, close its handle, then use the shared document identity and expected revision when saving a checkpoint.",
+      "success": "A separate saved DOCX reopens with the expected content; stale checkpoints cannot overwrite a newer revision.",
+      "recovery": "On an unknown save outcome, read the saved file and shared checkpoint before retrying. A reference server restart loses in-memory sessions, so preserve downloaded files first.",
+      "checks": [
+        "Saved-output reopen and source hash",
+        "Stale checkpoint refusal",
+        "Duplicate completion does not replay a write"
+      ],
+      "officeDocs": "https://learn.microsoft.com/office/dev/add-ins/develop/get-the-whole-document-from-an-add-in-for-powerpoint-or-word",
+      "policy": "application-only"
+    }
+  ],
+  "proofPolicy": "Type checking alone does not prove Word execution. Report SDK, browser and native Word results separately. Source recipes do not establish all adapter capabilities."
+}

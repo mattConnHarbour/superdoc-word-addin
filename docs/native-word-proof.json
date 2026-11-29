@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "testedOn": "2026-11-29",
+  "testedSource": "a93268ef75c84f23e503dbce2c86264670ac237b",
+  "sdkVersion": "2.33.0",
+  "browserVersion": "2.36.0",
+  "desktopHost": "Word PC",
+  "desktopWordApiRequirementPassed": "1.6",
+  "desktopWordBuild": null,
+  "desktopWordBuildNote": "The task-pane run retained host and requirement-set evidence, not a full Office build number. The independent reopen service reports its own Word build below.",
+  "modelCalls": 0,
+  "sharedWorkflow": {
+    "checkpointLoaded": true,
+    "proposalPreservedWordBeforeApproval": true,
+    "trackedFragmentAppliedAfterExplicitTestApproval": true,
+    "revisionAcceptanceWasASeparateTestAction": true,
+    "checkpointAdvancedFrom": 1,
+    "checkpointAfterApply": 2,
+    "checkpointAfterAcceptedRevisionSave": 3,
+    "syntheticApprovalIsNotAHumanApprovalEvent": true
+  },
+  "nativeOfficeRecipes": [
+    "find-passage",
+    "tracked-replacement",
+    "numbered-clause",
+    "review-context",
+    "table-cell",
+    "named-control",
+    "decide-revision",
+    "save-handoff"
+  ],
+  "allEightNativeOfficeRecipesPassed": true,
+  "independentWordReopen": {
+    "count": 5,
+    "wordVersion": "16.0.17928.20392",
+    "cases": [
+      {
+        "file": "word-tracked.docx",
+        "inputSha256": "b3005186e677f00c608bd19ca0c4f09add9418270338606688ce76e9d4183617",
+        "wordOutputSha256": "58a80bdc69983616c8dcfa852bb6df3022cc98f61b80e07e1c7ed3b621f590c2",
+        "wordVersion": "16.0.17928.20392",
+        "openAndSave": true,
+        "fullParagraphTextAndDeletionTextPreserved": true,
+        "revisionMeaningAndMetadataPreserved": true,
+        "tableShapeAndCellTextPreserved": true,
+        "namedControlTagTitleValuePreserved": true,
+        "numberingSemanticsPreserved": true,
+        "commentMeaningAnchorsMetadataPreserved": true,
+        "sharedDocumentIdentityPreserved": true,
+        "semanticSha256": "72d1ac7a327c2a03bf141b848b82660bb845d56d774998eb466d546c14d5ca30"
+      },
+      {
+        "file": "word-accepted.docx",
+        "inputSha256": "d6a681e4dcca58c47bf082a6bad30103debe3954e309b5011951defa3a2cf734",
+        "wordOutputSha256": "b2c9a314e7df867cd8a6244565df1ffad7b584bbd426351278ceae203d862974",
+        "wordVersion": "16.0.17928.20392",
+        "openAndSave": true,
+        "fullParagraphTextAndDeletionTextPreserved": true,
+        "revisionMeaningAndMetadataPreserved": true,
+        "tableShapeAndCellTextPreserved": true,
+        "namedControlTagTitleValuePreserved": true,
+        "numberingSemanticsPreserved": true,
+        "commentMeaningAnchorsMetadataPreserved": true,
+        "sharedDocumentIdentityPreserved": true,
+        "semanticSha256": "3d7245cf6452116ed053f92e6df5c86922d1e7931d7cf065459018670f1eb54d"
+      },
+      {
+        "file": "shared-after-word.docx",
+        "inputSha256": "90d42603db048b109aedbff7974c3d4b8a3fbb80faab103c8a2a30b28207e171",
+        "wordOutputSha256": "d952fabb197a1d878df47b6eed7edf27acb4d1adf37b315c65bb347423fc60ae",
+        "wordVersion": "16.0.17928.20392",
+        "openAndSave": true,
+        "fullParagraphTextAndDeletionTextPreserved": true,
+        "revisionMeaningAndMetadataPreserved": true,
+        "tableShapeAndCellTextPreserved": true,
+        "namedControlTagTitleValuePreserved": true,
+        "numberingSemanticsPreserved": true,
+        "commentMeaningAnchorsMetadataPreserved": true,
+        "sharedDocumentIdentityPreserved": true,
+        "semanticSha256": "3d7245cf6452116ed053f92e6df5c86922d1e7931d7cf065459018670f1eb54d"
+      },
+      {
+        "file": "native-recipes-source.docx",
+        "inputSha256": "1ba1e7ef679d6412a30ae727fe7a099cc47b576def9e8a80c6e4a45d0644d321",
+        "wordOutputSha256": "480e27a6349ab47a9c78c6fb3c9707177ef7dd83d153a4a941a4a94963ea13d8",
+        "wordVersion": "16.0.17928.20392",
+        "openAndSave": true,
+        "fullParagraphTextAndDeletionTextPreserved": true,
+        "revisionMeaningAndMetadataPreserved": true,
+        "tableShapeAndCellTextPreserved": true,
+        "namedControlTagTitleValuePreserved": true,
+        "numberingSemanticsPreserved": true,
+        "commentMeaningAnchorsMetadataPreserved": true,
+        "sharedDocumentIdentityPreserved": true,
+        "semanticSha256": "4db78ebe2d4846e31b583810b3d0be2ebb34ae5f4715ff0444c62205bc42f889"
+      },
+      {
+        "file": "native-recipes-final.docx",
+        "inputSha256": "e5d4b894d43c98fac5b5b6856b6eb4655b112fa803eef28a3acb74c5c10eccb9",
+        "wordOutputSha256": "78843729bb6fe0695a5a8207930e2c12f6f05e095872a6b7d5690061941f8727",
+        "wordVersion": "16.0.17928.20392",
+        "openAndSave": true,
+        "fullParagraphTextAndDeletionTextPreserved": true,
+        "revisionMeaningAndMetadataPreserved": true,
+        "tableShapeAndCellTextPreserved": true,
+        "namedControlTagTitleValuePreserved": true,
+        "numberingSemanticsPreserved": true,
+        "commentMeaningAnchorsMetadataPreserved": true,
+        "sharedDocumentIdentityPreserved": true,
+        "semanticSha256": "588fb596c6b0e4c00e42986cbb2cb8eb3cfa8b3f8d1344abb091e88369046057"
+      }
+    ]
+  },
+  "coldStartup": {
+    "sdkInitializationTimeoutMs": 30000,
+    "backendDocumentOperationTimeoutMs": 30000,
+    "automaticRetriesAdded": 0
+  },
+  "evidenceCustody": "Original service receipts, synthetic DOCX inputs/outputs, native screenshots and command logs are retained privately. This sanitized summary omits VM paths and personal metadata.",
+  "limits": {
+    "physicalPointerOrKeyboardProof": false,
+    "nativeMacOrWordWebQualified": false,
+    "allEightFragmentBridgeOperationsQualified": false,
+    "allFortyNativeCorpusQualified": false,
+    "interactiveRepairDialogQualified": false,
+    "fullDocumentFidelityClaim": false,
+    "performanceBenchmark": false,
+    "customerScaleOrMarketplaceQualification": false,
+    "upstreamReleaseAccepted": false
+  }
+}

@@ -1,0 +1,671 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "wordAuthored": false,
+  "source": "Explicit OOXML parts and pinned Engineering fixture builder; malformed cases use bounded byte/package controls",
+  "buildManifestSha256": "0b465dbad568ed291514a3b4a335d64e62ce586cfb45def4038dc829a5d0b9ac",
+  "inputSha256": "f393dc2ee1e356c132dbeb6861d56a2765faa49e54d4488c59b3177dcd17125d",
+  "generator": {
+    "toolVersion": "1.0.0+superdoc.vendor.6aebdc2",
+    "openXmlSdkVersion": "3.4.1",
+    "runtime": ".NET 10.0.15",
+    "platform": "osx-arm64"
+  },
+  "openXmlValidFixtures": 32,
+  "cases": [
+    {
+      "id": "task-find-passage",
+      "group": "focused",
+      "features": [],
+      "expect": "sdk-roundtrip",
+      "file": "task-find-passage.docx",
+      "sha256": "f43be28e9861d333a4a85e03b4f8d007cfaf77cc68d043d1898734a4e6a31763",
+      "bytes": 1524,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "task-tracked-replacement",
+      "group": "focused",
+      "features": [
+        "revisions"
+      ],
+      "expect": "sdk-roundtrip",
+      "file": "task-tracked-replacement.docx",
+      "sha256": "5cdc9c3cd5e3fa8e1f92febc1c27cb4bddab66727fb5c3e0385aef45ba386dfe",
+      "bytes": 1712,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "task-numbered-clause",
+      "group": "focused",
+      "features": [
+        "numbering"
+      ],
+      "expect": "sdk-roundtrip",
+      "file": "task-numbered-clause.docx",
+      "sha256": "db3d1e57e98fed5d1ad95b6375dd20d2032c791b7e835055f136bf72d20f6271",
+      "bytes": 2526,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "task-review-context",
+      "group": "focused",
+      "features": [
+        "comments"
+      ],
+      "expect": "sdk-roundtrip",
+      "file": "task-review-context.docx",
+      "sha256": "b797782756c3d4e8ee4baf8ea6579b37b8e34401a812c9eb071bcf3663a7dd7a",
+      "bytes": 2470,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "task-table-cell",
+      "group": "focused",
+      "features": [
+        "tables"
+      ],
+      "expect": "sdk-roundtrip",
+      "file": "task-table-cell.docx",
+      "sha256": "68b1c81fd31f4aa98437329ad0302456f97b6b5d807ec0e207f7cf13ad50c1c5",
+      "bytes": 1892,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "task-named-control",
+      "group": "focused",
+      "features": [
+        "controls"
+      ],
+      "expect": "sdk-roundtrip",
+      "file": "task-named-control.docx",
+      "sha256": "4d32c2a6ae41daf56c3258dd8f41538fcb1d7796f95bdf85eff59ce14bd2bdff",
+      "bytes": 1620,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "task-decide-revision",
+      "group": "focused",
+      "features": [
+        "revisions"
+      ],
+      "expect": "sdk-roundtrip",
+      "file": "task-decide-revision.docx",
+      "sha256": "83f7707326d25141977c0710453243657accf3488cf1d91bce420d0b21bb48a2",
+      "bytes": 1708,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "task-save-handoff",
+      "group": "focused",
+      "features": [],
+      "expect": "sdk-roundtrip",
+      "file": "task-save-handoff.docx",
+      "sha256": "912305021bf57af49a5d40b3d6296e29a0199dd22c4c450b9b1556c72086d93d",
+      "bytes": 1524,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "combined-01",
+      "group": "combined",
+      "features": [
+        "tables",
+        "controls",
+        "numbering",
+        "revisions"
+      ],
+      "expect": "sdk-roundtrip",
+      "file": "combined-01.docx",
+      "sha256": "3744e5225963db9444260ef0ff151883f2e3805e563e612b535462e493301846",
+      "bytes": 3471,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "combined-02",
+      "group": "combined",
+      "features": [
+        "tables",
+        "controls",
+        "numbering",
+        "revisions",
+        "comments"
+      ],
+      "expect": "sdk-roundtrip",
+      "file": "combined-02.docx",
+      "sha256": "507c462e3f54e3d4f32c8cb293d5363b4c8987a7c4c0a54af355abb16cb73a78",
+      "bytes": 4261,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "combined-03",
+      "group": "combined",
+      "features": [
+        "tables",
+        "controls",
+        "numbering",
+        "revisions"
+      ],
+      "expect": "sdk-roundtrip",
+      "file": "combined-03.docx",
+      "sha256": "9b2b239e469b76ecb6418a2b90249b1a378265efde20f1c7cf16c12b0421eebf",
+      "bytes": 3498,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "combined-04",
+      "group": "combined",
+      "features": [
+        "tables",
+        "controls",
+        "numbering",
+        "revisions",
+        "comments"
+      ],
+      "expect": "sdk-roundtrip",
+      "file": "combined-04.docx",
+      "sha256": "cf67ac6a5e05942ad76e46df1377e45e996fa12a14cae66cfca98f107fb4753c",
+      "bytes": 4277,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "combined-05",
+      "group": "combined",
+      "features": [
+        "tables",
+        "controls",
+        "numbering",
+        "revisions"
+      ],
+      "expect": "sdk-roundtrip",
+      "file": "combined-05.docx",
+      "sha256": "67508b0251361a55fba5c44a3a58dc9a918e68961cfaa352b3f113e090bf2413",
+      "bytes": 3458,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "combined-06",
+      "group": "combined",
+      "features": [
+        "tables",
+        "controls",
+        "numbering",
+        "revisions",
+        "comments"
+      ],
+      "expect": "sdk-roundtrip",
+      "file": "combined-06.docx",
+      "sha256": "b6195f8f8b60e56f014fc4e90621c4f3608466ea4b23b7a712a868803ee1ecae",
+      "bytes": 4255,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "combined-07",
+      "group": "combined",
+      "features": [
+        "tables",
+        "controls",
+        "numbering",
+        "revisions"
+      ],
+      "expect": "sdk-roundtrip",
+      "file": "combined-07.docx",
+      "sha256": "589d6c183c0b3597a704b57464f2fea34127a0eb5c495cff8ed99de223af7851",
+      "bytes": 3480,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "combined-08",
+      "group": "combined",
+      "features": [
+        "tables",
+        "controls",
+        "numbering",
+        "revisions",
+        "comments"
+      ],
+      "expect": "sdk-roundtrip",
+      "file": "combined-08.docx",
+      "sha256": "33d71673af135522e3e6c9bb8a864684da776484b1a254d89f3c1504ae28fe4c",
+      "bytes": 4259,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "combined-09",
+      "group": "combined",
+      "features": [
+        "tables",
+        "controls",
+        "numbering",
+        "revisions"
+      ],
+      "expect": "sdk-roundtrip",
+      "file": "combined-09.docx",
+      "sha256": "5eec225f4e03dde30e36bb8ed4ff1c68259d6ea44ec2c8a5a6630e391cbdc353",
+      "bytes": 3471,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "combined-10",
+      "group": "combined",
+      "features": [
+        "tables",
+        "controls",
+        "numbering",
+        "revisions",
+        "comments"
+      ],
+      "expect": "sdk-roundtrip",
+      "file": "combined-10.docx",
+      "sha256": "5cf3185412254b97e6b9439722406e1e17de8b35d02fd13254fb7dee643dc353",
+      "bytes": 4261,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "combined-11",
+      "group": "combined",
+      "features": [
+        "tables",
+        "controls",
+        "numbering",
+        "revisions"
+      ],
+      "expect": "sdk-roundtrip",
+      "file": "combined-11.docx",
+      "sha256": "179b7843dc627b6715aa0b4aa7dd401ed8570438d29b530553916f51aa6eb126",
+      "bytes": 3498,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "combined-12",
+      "group": "combined",
+      "features": [
+        "tables",
+        "controls",
+        "numbering",
+        "revisions",
+        "comments"
+      ],
+      "expect": "sdk-roundtrip",
+      "file": "combined-12.docx",
+      "sha256": "d7fafa58ad91e3cac77a1437bbace021d2d3328725bfa1d2584d4530893cab8b",
+      "bytes": 4277,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "combined-13",
+      "group": "combined",
+      "features": [
+        "tables",
+        "controls",
+        "numbering",
+        "revisions"
+      ],
+      "expect": "sdk-roundtrip",
+      "file": "combined-13.docx",
+      "sha256": "2eef4d3cc527db4ab1ae59a765daea141602dafecdcdd642e2cc964348a1963c",
+      "bytes": 3458,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "combined-14",
+      "group": "combined",
+      "features": [
+        "tables",
+        "controls",
+        "numbering",
+        "revisions",
+        "comments"
+      ],
+      "expect": "sdk-roundtrip",
+      "file": "combined-14.docx",
+      "sha256": "46f5e7bee5b6c9ee092f5bc848a9b4af2a4b6c2850b1170772eefb964ff3fcfe",
+      "bytes": 4255,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "combined-15",
+      "group": "combined",
+      "features": [
+        "tables",
+        "controls",
+        "numbering",
+        "revisions"
+      ],
+      "expect": "sdk-roundtrip",
+      "file": "combined-15.docx",
+      "sha256": "2535983d69b7bb30d9d89adbbd551fef3b6402a9f61a1ea7594148ec33ce9acc",
+      "bytes": 3480,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "combined-16",
+      "group": "combined",
+      "features": [
+        "tables",
+        "controls",
+        "numbering",
+        "revisions",
+        "comments"
+      ],
+      "expect": "sdk-roundtrip",
+      "file": "combined-16.docx",
+      "sha256": "0e679fa5d4733279f5238880ce11098c8940266932b7f81fc6dba24402e930d0",
+      "bytes": 4259,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "protected-bookmark",
+      "group": "unsupported",
+      "features": [],
+      "expect": "fragment-refusal",
+      "file": "protected-bookmark.docx",
+      "sha256": "882e319fa5097aa2fd374d6fcddcb978ba5a5011e449627b17415eef57ad8ed7",
+      "bytes": 1568,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "protected-comment",
+      "group": "unsupported",
+      "features": [
+        "comments"
+      ],
+      "expect": "fragment-refusal",
+      "file": "protected-comment.docx",
+      "sha256": "b5b9b3c4329382f1594bdc7bff404888c7493b07b5a4ace328ee133b24405812",
+      "bytes": 2468,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "protected-footnote",
+      "group": "unsupported",
+      "features": [
+        "footnote"
+      ],
+      "expect": "fragment-refusal",
+      "file": "protected-footnote.docx",
+      "sha256": "d7adbcd7c3b49e545f7b9904e442d8a579e754579fa2eb7f0f03db82c25628c9",
+      "bytes": 2326,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "protected-endnote",
+      "group": "unsupported",
+      "features": [
+        "endnote"
+      ],
+      "expect": "fragment-refusal",
+      "file": "protected-endnote.docx",
+      "sha256": "f83aed6801a0a256ab84a3ccb712fdbb64a89e18f34966117038151236f61295",
+      "bytes": 2312,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "protected-field",
+      "group": "unsupported",
+      "features": [],
+      "expect": "fragment-refusal",
+      "file": "protected-field.docx",
+      "sha256": "b70b4ec1f6ea502764a0355910b513ee9cf1d97c1f57f174dbc125630efd823f",
+      "bytes": 1588,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "protected-section",
+      "group": "unsupported",
+      "features": [],
+      "expect": "fragment-refusal",
+      "file": "protected-section.docx",
+      "sha256": "f910eb241c2921195eb4de7146fd4fbd3b6ad67bc7b74c4dd4bd4dfea2764356",
+      "bytes": 1543,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "protected-chunk",
+      "group": "unsupported",
+      "features": [
+        "altChunk"
+      ],
+      "expect": "fragment-refusal",
+      "file": "protected-chunk.docx",
+      "sha256": "3dfd6363bc422ee4558d98f72bd8f68e4fc277dfb4d8c9978c7135733af7b791",
+      "bytes": 2054,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "protected-top-control",
+      "group": "unsupported",
+      "features": [],
+      "expect": "fragment-refusal",
+      "file": "protected-top-control.docx",
+      "sha256": "08001d495a8a7c86af5dbc64c9daadc83b987b9f9359e2012e0c15d890ff9cdc",
+      "bytes": 1627,
+      "openXmlValidation": {
+        "profile": "Office2019",
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "malformed-not-zip",
+      "group": "malformed",
+      "features": [],
+      "expect": "package-refusal",
+      "error": "main document|invalid zip|invalid zip data",
+      "file": "malformed-not-zip.bin",
+      "sha256": "08f42856dcf2342cbf576be4e72e49527b7910dbbf894eb2b9ac9a09724a835c",
+      "bytes": 14,
+      "intentionallyMalformed": true,
+      "openXmlValidation": null
+    },
+    {
+      "id": "malformed-empty-zip",
+      "group": "malformed",
+      "features": [],
+      "expect": "package-refusal",
+      "error": "main document",
+      "file": "malformed-empty-zip.bin",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "bytes": 22,
+      "intentionallyMalformed": true,
+      "openXmlValidation": null
+    },
+    {
+      "id": "malformed-missing-main",
+      "group": "malformed",
+      "features": [],
+      "expect": "package-refusal",
+      "error": "main document",
+      "file": "malformed-missing-main.bin",
+      "sha256": "e6c62a767b5dacb6e6fe8fe618a013d7fa65bf60c4433dc6a722db3c786718ff",
+      "bytes": 143,
+      "intentionallyMalformed": true,
+      "openXmlValidation": null
+    },
+    {
+      "id": "malformed-broken-xml",
+      "group": "malformed",
+      "features": [],
+      "expect": "package-refusal",
+      "error": "unreadable XML",
+      "file": "malformed-broken-xml.bin",
+      "sha256": "bded3592556504e3633d22141a8c605ee56fcf83ad7e6bb43251d7f12b013df5",
+      "bytes": 237,
+      "intentionallyMalformed": true,
+      "openXmlValidation": null
+    },
+    {
+      "id": "malformed-missing-body",
+      "group": "malformed",
+      "features": [],
+      "expect": "package-refusal",
+      "error": "document body",
+      "file": "malformed-missing-body.bin",
+      "sha256": "c2485157e400a4cf7bd9e5fefcef665e997b5c51b31480ebfcfcdf427035af88",
+      "bytes": 216,
+      "intentionallyMalformed": true,
+      "openXmlValidation": null
+    },
+    {
+      "id": "malformed-wrong-body-namespace",
+      "group": "malformed",
+      "features": [],
+      "expect": "package-refusal",
+      "error": "document body",
+      "file": "malformed-wrong-body-namespace.bin",
+      "sha256": "19828f2f38a43eb6d71e943fc6357eb9841dbd39af31043a37f89088ab94fe64",
+      "bytes": 190,
+      "intentionallyMalformed": true,
+      "openXmlValidation": null
+    },
+    {
+      "id": "malformed-invalid-top-level",
+      "group": "malformed",
+      "features": [],
+      "expect": "package-refusal",
+      "error": "top-level block",
+      "file": "malformed-invalid-top-level.bin",
+      "sha256": "4fec83d8803ceb9dbd20074aff5c3a52d6253a0eded97a1979d697069ea79b25",
+      "bytes": 284,
+      "intentionallyMalformed": true,
+      "openXmlValidation": null
+    },
+    {
+      "id": "malformed-expanded-limit",
+      "group": "malformed",
+      "features": [],
+      "expect": "package-refusal",
+      "error": "expanded DOCX exceeds",
+      "file": "malformed-expanded-limit.bin",
+      "sha256": "a4f861b46f2ed48f7589a737c7788961ea35bf5d657d80747c448c102d82ce9b",
+      "bytes": 133,
+      "intentionallyMalformed": true,
+      "openXmlValidation": null
+    }
+  ],
+  "nativeWordQualified": false,
+  "proofBoundary": "Schema validity does not prove a Word, SDK, browser or adapter operation. Consuming test results are separate."
+}

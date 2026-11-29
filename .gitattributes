@@ -1,0 +1,4 @@
+# The generated task map embeds these source functions byte for byte.
+/docs/OFFICEJS-TASK-MAP.md text eol=lf
+/src/recipes/office.ts text eol=lf
+/src/recipes/sdk.ts text eol=lf

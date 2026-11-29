@@ -1,0 +1,52 @@
+import assert from "node:assert/strict";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { test } from "node:test";
+import { strToU8, strFromU8, zipSync } from "fflate";
+import { createSuperDocClient } from "@superdoc/sdk";
+import { sampleDocx, ORIGINAL_TERM, PROPOSED_TERM } from "../src/server/sample.js";
+import { unpack } from "../src/ooxml.js";
+import * as tasks from "../src/recipes/sdk.js";
+import { assertToolSucceeded } from "../src/server/agent-loop.js";
+
+test("eight task recipes execute against the real SDK, with negative controls and saved-output reopen", { timeout: 90_000 }, async () => {
+  const directory = await mkdtemp(path.join(tmpdir(), "office-task-map-"));
+  const client = createSuperDocClient({ runtime: "v2", stateDir: path.join(directory, "state"), user: { name: "Synthetic reviewer", email: "review@example.test" } });
+  try {
+    const parts = unpack(sampleDocx());
+    parts["word/document.xml"] = strToU8(strFromU8(parts["word/document.xml"]!).replace("<w:sectPr>", '<w:p><w:sdt><w:sdtPr><w:id w:val="12345"/><w:tag w:val="account-name"/><w:text/></w:sdtPr><w:sdtContent><w:r><w:t>Example Account</w:t></w:r></w:sdtContent></w:sdt></w:p><w:sectPr>'));
+    const input = path.join(directory, "input.docx"); await writeFile(input, zipSync(parts));
+    const document = await client.open({ doc: input });
+    const target = await tasks.findPassage(document, ORIGINAL_TERM); assert.equal(target.kind, "selection");
+    const textBeforeMissing = await document.getText({});
+    await assert.rejects(tasks.findPassage(document, "missing passage"), /Expected one|zero ranges/);
+    await assert.rejects(tasks.findPassage(document, ORIGINAL_TERM.toLowerCase()), /Expected one|zero ranges/);
+    assert.equal(await document.getText({}), textBeforeMissing);
+    await tasks.replaceTracked(document, ORIGINAL_TERM, PROPOSED_TERM);
+    const pending = await document.trackChanges.list({ limit: 100 }); assert.ok(pending.total > 0);
+    await tasks.insertNumberedClause(document, "Either party may request a review of the agreement.");
+    const commentTarget = await tasks.findPassage(document, "Confidential information");
+    assertToolSucceeded(await document.comments.create({ target: commentTarget, text: "Synthetic reviewer asks about retention." }));
+    const context = await tasks.readReviewContext(document);
+    assert.equal(context.comments.length, 1); assert.ok(context.revisions.length > 0);
+    const table = await document.create.table({ rows: 2, columns: 2 }); assert.ok(table.table);
+    await tasks.changeTableCell(document, table.table.nodeId, 1, 1, "Quarterly review");
+    const beforeInvalidCell=await document.getText({});
+    await assert.rejects(tasks.changeTableCell(document, table.table.nodeId, 99, 99, "Must not apply"));
+    assert.equal(await document.getText({}),beforeInvalidCell);
+    await tasks.fillNamedControl(document, "account-name", "Synthetic Partner");
+    await assert.rejects(tasks.fillNamedControl(document, "missing-tag", "Should not apply"), /Expected one/);
+    const revision = pending.items[0]!;
+    await tasks.decideRevision(document, revision.id, "accept");
+    const after = await document.trackChanges.list({ limit: 100 }); assert.equal(after.items.some((item) => item.id === revision.id), false);
+    assert.ok(after.total>0,"Deciding one revision must preserve other pending revisions");
+    await assert.rejects(tasks.decideRevision(document, "missing-revision", "accept"));
+    const output = path.join(directory, "handoff.docx"); await tasks.saveForHandoff(document, output);
+    const savedParts = unpack(await readFile(output)); const savedXml = strFromU8(savedParts["word/document.xml"]!);
+    assert.match(savedXml, /numPr/); assert.match(savedXml, /Quarterly review/); assert.match(savedXml, /Synthetic Partner/);
+    const reopened = await client.open({ doc: output });
+    const text = await reopened.getText({}); assert.match(text, /Payment is due within 30 days/); assert.match(text, /Quarterly review/); assert.match(text, /Synthetic Partner/);
+    const savedContext = await tasks.readReviewContext(reopened); assert.equal(savedContext.comments.length, 1);
+  } finally { try { await client.dispose(); } finally { await rm(directory, { recursive: true, force: true }); } }
+});

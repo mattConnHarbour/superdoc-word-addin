@@ -7,7 +7,8 @@ export interface DocumentBridge {
   release(): Promise<void>;
 }
 export type AgentTransport = (request: RunRequest, signal: AbortSignal) => Promise<RunResponse>;
-export type Outcome = { status: "applied" | "conflict" | "unsupported" | "unchanged"; response: RunResponse };
+export type Outcome = { status: "applied" | "conflict" | "unsupported" | "unchanged" | "declined"; response: RunResponse };
+export type ReviewProposal = (response: RunResponse, signal: AbortSignal) => Promise<boolean>;
 
 export class WordPatchError extends Error {
   constructor(readonly response: RunResponse, cause: unknown) {
@@ -38,6 +39,7 @@ export async function updateDocument(
   setStatus: (text: string) => void,
   bridge: DocumentBridge = { capture: captureFragmentSource, apply: applyFragmentUpdate, release: releaseFragmentSource },
   transport: AgentTransport = requestAgent,
+  review?: ReviewProposal,
 ): Promise<Outcome> {
   setStatus("Reading the Word document…");
   const source = await bridge.capture();
@@ -50,6 +52,8 @@ export async function updateDocument(
     if (response.requestId !== requestId || response.sourceDigest !== source.digest) throw new Error("The agent response does not match this document request.");
     if (response.unsupportedReason) return { status: "unsupported", response };
     if (!response.patches.length) return { status: "unchanged", response };
+    if (review && !await review(response, signal)) return { status: "declined", response };
+    signal.throwIfAborted();
     setStatus("Checking affected ranges in Word…");
     let writing = false;
     try {

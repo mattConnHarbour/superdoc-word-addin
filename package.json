@@ -10,6 +10,9 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test test/*.test.ts",
     "test:native": "tsx --test test/*.native.ts",
+    "test:browser": "node test/browser.mjs",
+    "task-map": "tsx scripts/build-task-map.ts",
+    "demo:tasks": "tsx scripts/run-task-recipes.ts",
     "certs": "office-addin-dev-certs install",
     "dev": "pnpm build && tsx --env-file-if-exists=.env src/server/index.ts",
     "start": "tsx --env-file-if-exists=.env src/server/index.ts",
@@ -17,11 +20,13 @@
   },
   "dependencies": {
     "@hono/node-server": "^1.19.4",
-    "@superdoc/sdk": "2.27.0-next.19",
+    "@superdoc/sdk": "2.33.0",
     "@xmldom/xmldom": "0.9.12",
     "fflate": "^0.8.2",
     "hono": "^4.12.14",
     "openai": "^6.25.0",
+    "pdfjs-dist": "5.5.207",
+    "superdoc": "2.36.0",
     "zod": "^4.1.11"
   },
   "devDependencies": {
@@ -30,6 +35,7 @@
     "esbuild": "^0.25.0",
     "office-addin-dev-certs": "^1.13.5",
     "office-addin-manifest": "^1.13.6",
+    "playwright": "1.65.1",
     "tsx": "^4.20.6",
     "typescript": "^5.9.3"
   },

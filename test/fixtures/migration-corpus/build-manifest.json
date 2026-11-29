@@ -1,0 +1,314 @@
+{
+  "schema": "superdoc.ooxml-fixture.manifest.v1",
+  "fixture": "officejs-migration-corpus-v1",
+  "documents": [
+    {
+      "file": "task-find-passage.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/task-find-passage/[Content_Types].xml",
+        "_rels/.rels": "sources/task-find-passage/_rels/.rels",
+        "word/document.xml": "sources/task-find-passage/word/document.xml"
+      }
+    },
+    {
+      "file": "task-tracked-replacement.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/task-tracked-replacement/[Content_Types].xml",
+        "_rels/.rels": "sources/task-tracked-replacement/_rels/.rels",
+        "word/document.xml": "sources/task-tracked-replacement/word/document.xml"
+      }
+    },
+    {
+      "file": "task-numbered-clause.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/task-numbered-clause/[Content_Types].xml",
+        "_rels/.rels": "sources/task-numbered-clause/_rels/.rels",
+        "word/numbering.xml": "sources/task-numbered-clause/word/numbering.xml",
+        "word/_rels/document.xml.rels": "sources/task-numbered-clause/word/_rels/document.xml.rels",
+        "word/document.xml": "sources/task-numbered-clause/word/document.xml"
+      }
+    },
+    {
+      "file": "task-review-context.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/task-review-context/[Content_Types].xml",
+        "_rels/.rels": "sources/task-review-context/_rels/.rels",
+        "word/comments.xml": "sources/task-review-context/word/comments.xml",
+        "word/_rels/document.xml.rels": "sources/task-review-context/word/_rels/document.xml.rels",
+        "word/document.xml": "sources/task-review-context/word/document.xml"
+      }
+    },
+    {
+      "file": "task-table-cell.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/task-table-cell/[Content_Types].xml",
+        "_rels/.rels": "sources/task-table-cell/_rels/.rels",
+        "word/document.xml": "sources/task-table-cell/word/document.xml"
+      }
+    },
+    {
+      "file": "task-named-control.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/task-named-control/[Content_Types].xml",
+        "_rels/.rels": "sources/task-named-control/_rels/.rels",
+        "word/document.xml": "sources/task-named-control/word/document.xml"
+      }
+    },
+    {
+      "file": "task-decide-revision.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/task-decide-revision/[Content_Types].xml",
+        "_rels/.rels": "sources/task-decide-revision/_rels/.rels",
+        "word/document.xml": "sources/task-decide-revision/word/document.xml"
+      }
+    },
+    {
+      "file": "task-save-handoff.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/task-save-handoff/[Content_Types].xml",
+        "_rels/.rels": "sources/task-save-handoff/_rels/.rels",
+        "word/document.xml": "sources/task-save-handoff/word/document.xml"
+      }
+    },
+    {
+      "file": "combined-01.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/combined-01/[Content_Types].xml",
+        "_rels/.rels": "sources/combined-01/_rels/.rels",
+        "word/numbering.xml": "sources/combined-01/word/numbering.xml",
+        "word/_rels/document.xml.rels": "sources/combined-01/word/_rels/document.xml.rels",
+        "word/document.xml": "sources/combined-01/word/document.xml"
+      }
+    },
+    {
+      "file": "combined-02.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/combined-02/[Content_Types].xml",
+        "_rels/.rels": "sources/combined-02/_rels/.rels",
+        "word/comments.xml": "sources/combined-02/word/comments.xml",
+        "word/numbering.xml": "sources/combined-02/word/numbering.xml",
+        "word/_rels/document.xml.rels": "sources/combined-02/word/_rels/document.xml.rels",
+        "word/document.xml": "sources/combined-02/word/document.xml"
+      }
+    },
+    {
+      "file": "combined-03.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/combined-03/[Content_Types].xml",
+        "_rels/.rels": "sources/combined-03/_rels/.rels",
+        "word/numbering.xml": "sources/combined-03/word/numbering.xml",
+        "word/_rels/document.xml.rels": "sources/combined-03/word/_rels/document.xml.rels",
+        "word/document.xml": "sources/combined-03/word/document.xml"
+      }
+    },
+    {
+      "file": "combined-04.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/combined-04/[Content_Types].xml",
+        "_rels/.rels": "sources/combined-04/_rels/.rels",
+        "word/comments.xml": "sources/combined-04/word/comments.xml",
+        "word/numbering.xml": "sources/combined-04/word/numbering.xml",
+        "word/_rels/document.xml.rels": "sources/combined-04/word/_rels/document.xml.rels",
+        "word/document.xml": "sources/combined-04/word/document.xml"
+      }
+    },
+    {
+      "file": "combined-05.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/combined-05/[Content_Types].xml",
+        "_rels/.rels": "sources/combined-05/_rels/.rels",
+        "word/numbering.xml": "sources/combined-05/word/numbering.xml",
+        "word/_rels/document.xml.rels": "sources/combined-05/word/_rels/document.xml.rels",
+        "word/document.xml": "sources/combined-05/word/document.xml"
+      }
+    },
+    {
+      "file": "combined-06.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/combined-06/[Content_Types].xml",
+        "_rels/.rels": "sources/combined-06/_rels/.rels",
+        "word/comments.xml": "sources/combined-06/word/comments.xml",
+        "word/numbering.xml": "sources/combined-06/word/numbering.xml",
+        "word/_rels/document.xml.rels": "sources/combined-06/word/_rels/document.xml.rels",
+        "word/document.xml": "sources/combined-06/word/document.xml"
+      }
+    },
+    {
+      "file": "combined-07.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/combined-07/[Content_Types].xml",
+        "_rels/.rels": "sources/combined-07/_rels/.rels",
+        "word/numbering.xml": "sources/combined-07/word/numbering.xml",
+        "word/_rels/document.xml.rels": "sources/combined-07/word/_rels/document.xml.rels",
+        "word/document.xml": "sources/combined-07/word/document.xml"
+      }
+    },
+    {
+      "file": "combined-08.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/combined-08/[Content_Types].xml",
+        "_rels/.rels": "sources/combined-08/_rels/.rels",
+        "word/comments.xml": "sources/combined-08/word/comments.xml",
+        "word/numbering.xml": "sources/combined-08/word/numbering.xml",
+        "word/_rels/document.xml.rels": "sources/combined-08/word/_rels/document.xml.rels",
+        "word/document.xml": "sources/combined-08/word/document.xml"
+      }
+    },
+    {
+      "file": "combined-09.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/combined-09/[Content_Types].xml",
+        "_rels/.rels": "sources/combined-09/_rels/.rels",
+        "word/numbering.xml": "sources/combined-09/word/numbering.xml",
+        "word/_rels/document.xml.rels": "sources/combined-09/word/_rels/document.xml.rels",
+        "word/document.xml": "sources/combined-09/word/document.xml"
+      }
+    },
+    {
+      "file": "combined-10.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/combined-10/[Content_Types].xml",
+        "_rels/.rels": "sources/combined-10/_rels/.rels",
+        "word/comments.xml": "sources/combined-10/word/comments.xml",
+        "word/numbering.xml": "sources/combined-10/word/numbering.xml",
+        "word/_rels/document.xml.rels": "sources/combined-10/word/_rels/document.xml.rels",
+        "word/document.xml": "sources/combined-10/word/document.xml"
+      }
+    },
+    {
+      "file": "combined-11.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/combined-11/[Content_Types].xml",
+        "_rels/.rels": "sources/combined-11/_rels/.rels",
+        "word/numbering.xml": "sources/combined-11/word/numbering.xml",
+        "word/_rels/document.xml.rels": "sources/combined-11/word/_rels/document.xml.rels",
+        "word/document.xml": "sources/combined-11/word/document.xml"
+      }
+    },
+    {
+      "file": "combined-12.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/combined-12/[Content_Types].xml",
+        "_rels/.rels": "sources/combined-12/_rels/.rels",
+        "word/comments.xml": "sources/combined-12/word/comments.xml",
+        "word/numbering.xml": "sources/combined-12/word/numbering.xml",
+        "word/_rels/document.xml.rels": "sources/combined-12/word/_rels/document.xml.rels",
+        "word/document.xml": "sources/combined-12/word/document.xml"
+      }
+    },
+    {
+      "file": "combined-13.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/combined-13/[Content_Types].xml",
+        "_rels/.rels": "sources/combined-13/_rels/.rels",
+        "word/numbering.xml": "sources/combined-13/word/numbering.xml",
+        "word/_rels/document.xml.rels": "sources/combined-13/word/_rels/document.xml.rels",
+        "word/document.xml": "sources/combined-13/word/document.xml"
+      }
+    },
+    {
+      "file": "combined-14.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/combined-14/[Content_Types].xml",
+        "_rels/.rels": "sources/combined-14/_rels/.rels",
+        "word/comments.xml": "sources/combined-14/word/comments.xml",
+        "word/numbering.xml": "sources/combined-14/word/numbering.xml",
+        "word/_rels/document.xml.rels": "sources/combined-14/word/_rels/document.xml.rels",
+        "word/document.xml": "sources/combined-14/word/document.xml"
+      }
+    },
+    {
+      "file": "combined-15.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/combined-15/[Content_Types].xml",
+        "_rels/.rels": "sources/combined-15/_rels/.rels",
+        "word/numbering.xml": "sources/combined-15/word/numbering.xml",
+        "word/_rels/document.xml.rels": "sources/combined-15/word/_rels/document.xml.rels",
+        "word/document.xml": "sources/combined-15/word/document.xml"
+      }
+    },
+    {
+      "file": "combined-16.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/combined-16/[Content_Types].xml",
+        "_rels/.rels": "sources/combined-16/_rels/.rels",
+        "word/comments.xml": "sources/combined-16/word/comments.xml",
+        "word/numbering.xml": "sources/combined-16/word/numbering.xml",
+        "word/_rels/document.xml.rels": "sources/combined-16/word/_rels/document.xml.rels",
+        "word/document.xml": "sources/combined-16/word/document.xml"
+      }
+    },
+    {
+      "file": "protected-bookmark.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/protected-bookmark/[Content_Types].xml",
+        "_rels/.rels": "sources/protected-bookmark/_rels/.rels",
+        "word/document.xml": "sources/protected-bookmark/word/document.xml"
+      }
+    },
+    {
+      "file": "protected-comment.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/protected-comment/[Content_Types].xml",
+        "_rels/.rels": "sources/protected-comment/_rels/.rels",
+        "word/comments.xml": "sources/protected-comment/word/comments.xml",
+        "word/_rels/document.xml.rels": "sources/protected-comment/word/_rels/document.xml.rels",
+        "word/document.xml": "sources/protected-comment/word/document.xml"
+      }
+    },
+    {
+      "file": "protected-footnote.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/protected-footnote/[Content_Types].xml",
+        "_rels/.rels": "sources/protected-footnote/_rels/.rels",
+        "word/footnotes.xml": "sources/protected-footnote/word/footnotes.xml",
+        "word/_rels/document.xml.rels": "sources/protected-footnote/word/_rels/document.xml.rels",
+        "word/document.xml": "sources/protected-footnote/word/document.xml"
+      }
+    },
+    {
+      "file": "protected-endnote.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/protected-endnote/[Content_Types].xml",
+        "_rels/.rels": "sources/protected-endnote/_rels/.rels",
+        "word/endnotes.xml": "sources/protected-endnote/word/endnotes.xml",
+        "word/_rels/document.xml.rels": "sources/protected-endnote/word/_rels/document.xml.rels",
+        "word/document.xml": "sources/protected-endnote/word/document.xml"
+      }
+    },
+    {
+      "file": "protected-field.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/protected-field/[Content_Types].xml",
+        "_rels/.rels": "sources/protected-field/_rels/.rels",
+        "word/document.xml": "sources/protected-field/word/document.xml"
+      }
+    },
+    {
+      "file": "protected-section.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/protected-section/[Content_Types].xml",
+        "_rels/.rels": "sources/protected-section/_rels/.rels",
+        "word/document.xml": "sources/protected-section/word/document.xml"
+      }
+    },
+    {
+      "file": "protected-chunk.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/protected-chunk/[Content_Types].xml",
+        "_rels/.rels": "sources/protected-chunk/_rels/.rels",
+        "word/chunk.html": "sources/protected-chunk/word/chunk.html",
+        "word/_rels/document.xml.rels": "sources/protected-chunk/word/_rels/document.xml.rels",
+        "word/document.xml": "sources/protected-chunk/word/document.xml"
+      }
+    },
+    {
+      "file": "protected-top-control.docx",
+      "parts": {
+        "[Content_Types].xml": "sources/protected-top-control/[Content_Types].xml",
+        "_rels/.rels": "sources/protected-top-control/_rels/.rels",
+        "word/document.xml": "sources/protected-top-control/word/document.xml"
+      }
+    }
+  ]
+}
